@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="從 DBLP 追查 ACL、CHI、EDM、LAK 的生成式 AI 論文，探索跨界作者、合著網絡與資料處理。">
+<title>生成式 AI 論文的合作網絡由誰跨越會議邊界？</title>
+<link rel="stylesheet" href="style.css">
+<script src="report.js" defer></script>
+</head>
+<body>
+<header class="masthead wrap">
+  <a class="wordmark" href="#top">生成式 AI ／ 會議合作網絡</a>
+  <nav aria-label="頁面導覽"><a href="#findings">研究問題</a><a href="#sensitivity">穩健性</a><a href="#explore">作者探索</a><a href="#method">資料處理</a><a href="#downloads">下載</a></nav>
+</header>
+<main class="wrap" id="top">
+  <section class="hero" aria-labelledby="heading">
+    <div>
+      <p class="eyebrow">ACL／CHI／EDM／LAK · 2022–2026</p>
+      <h1 id="heading">生成式 AI 論文的合作網絡由誰跨越會議邊界？</h1>
+      <p class="lead" id="headline">從四個主會議的 DBLP 書目，追查跨會議發表與合著關係。</p>
+      <a class="button" href="#explore">探索跨界作者</a> <a class="secondary" href="#findings">查看三個研究問題</a>
+    </div>
+    <figure class="hero-chart">
+      <canvas id="venue-map" width="550" height="390" role="img" aria-label="四個會議的共同作者關係，數值另見會議配對表"></canvas>
+      <figcaption>線越粗，代表在兩個會議都發表過的作者越多。數字單位為人。</figcaption>
+    </figure>
+  </section>
+  <p id="status" role="status"></p>
+  <div class="stats" id="stats" aria-label="研究樣本統計"></div>
+  <section id="findings" class="sect">
+    <div class="section-title"><span class="eyebrow">領域網絡分析</span><h2>三個研究問題</h2></div>
+    <div>
+      <p class="context">我們從電腦科學書目資料庫 DBLP 篩選四個主會議的生成式 AI 論文。ACL 聚焦自然語言處理，CHI 關注人機互動，EDM 和 LAK 分別研究教育資料探勘與學習分析。</p>
+      <div id="conclusions"></div>
+      <h3>哪些會議的作者重疊最多？</h3>
+      <p id="overlap-note"></p>
+      <div class="table-scroll" id="pairs"></div>
+      <p class="quiet">重疊率（Jaccard）＝兩會議共有作者數 ÷ 至少在其中一個會議發表的作者數。EDM 2026 在 DBLP 快照中缺漏。</p>
+    </div>
+  </section>
+  <section id="explore" class="sect exploration">
+    <div class="section-title"><span class="eyebrow">作者探索</span><h2>從作者追到論文</h2></div>
+    <div>
+      <p>這份名單列出曾在至少兩個會議發表的作者。點選姓名可查閱論文、會議與 DBLP 作者頁。</p>
+      <div class="filters">
+        <label>會議<select id="venue"><option value="">全部會議</option><option>ACL</option><option>CHI</option><option>EDM</option><option>LAK</option></select></label>
+        <label>姓名<input id="search" type="search" placeholder="輸入作者姓名"></label>
+        <label>排序<select id="order"><option value="pair">會議配對數</option><option value="wedge">跨會議開放楔形</option><option value="bc">加權中介中心性</option></select></label>
+      </div>
+      <p class="quiet" id="results" aria-live="polite"></p>
+      <div class="table-scroll">
+        <table class="author-table">
+          <thead><tr><th scope="col">作者</th><th scope="col">發表會議</th><th scope="col">配對</th><th scope="col">開放楔形</th><th scope="col">中介中心性</th><th scope="col">論文</th></tr></thead>
+          <tbody id="authors"></tbody>
+        </table>
+      </div>
+      <button class="outline" type="button" id="more" hidden>顯示更多作者</button>
+      <div class="detail" id="author-detail" hidden></div>
+    </div>
+  </section>
+  <section id="network" class="sect">
+    <div class="section-title"><span class="eyebrow">合著案例</span><h2>誰連起不同的合作者？</h2></div>
+    <div>
+      <h3 id="ego-title"></h3>
+      <p>Jing Huang 與 Dakuo Wang 在 ACL 合著，Xiaojuan Ma 與他在 CHI 合著。這兩位合作者在樣本中沒有共同論文，三人就形成一組「跨會議開放楔形」。</p>
+      <canvas class="ego" id="ego" width="850" height="440" role="img" aria-label="跨會議開放楔形最多的作者與其部分合作者"></canvas>
+      <p id="ego-note" class="quiet"></p>
+      <div id="ego-evidence"></div>
+    </div>
+  </section>
+  <section id="sensitivity" class="sect">
+    <div class="section-title"><span class="eyebrow">敏感度分析</span><h2>換個年份，<br>誰的排名會變？</h2></div>
+    <div id="robustness"></div>
+  </section>
+  <section id="method" class="sect">
+    <div class="section-title"><span class="eyebrow">資料處理</span><h2>從書目到<br>作者網絡</h2></div>
+    <div id="method-body"></div>
+  </section>
+  <section id="downloads" class="sect">
+    <div class="section-title"><span class="eyebrow">資料與簡報</span><h2>簡報與研究資料</h2></div>
+    <div>
+      <p>六頁簡報搭配四人講稿。分析包內附 DBLP 查詢快照、逐篇判定表、Gephi 節點與邊清單，以及可重算的 Python 程式。</p>
+      <ul class="downloads">
+        <li><a href="downloads/conference-bridges.pptx" download>J 組研究簡報 <span>PowerPoint</span></a></li>
+        <li><a href="downloads/conference-bridges.pdf" download>J 組研究簡報 <span>PDF</span></a></li>
+        <li><a href="downloads/four-person-speaking-script.docx" download>四人報告講稿 <span>Word</span></a></li>
+        <li><a href="downloads/research-data.zip" download>分析資料與重現程式 <span>ZIP</span></a></li>
+        <li><a href="downloads/offline-website.zip" download>離線網頁（可隨報告繳交） <span>ZIP</span></a></li>
+      </ul>
+      <p class="sources"><a href="https://dblp.org/faq/1474679">DBLP 資料說明</a> · <a href="https://dblp.org/xml/dblp.xml.gz">官方 XML 快照入口</a> · <a href="https://doi.org/10.14778/1687627.1687663">Ley (2009)</a></p>
+    </div>
+  </section>
+</main>
+<footer class="wrap footer"><a href="https://github.com/ShuosianTsao/genai-conference-bridges">GitHub 原始碼</a><a href="https://sna-studio-course-tw.cs-lee.chatgpt.site/cases#dna-dblp-coauthor">課程題目 DNA 17</a><a href="#top">回到頁首</a></footer>
+</body>
+</html>
